@@ -45,14 +45,6 @@ class EmployeeService:
         with self._lock:
             return self._get(employee_id).model_copy(deep=True)
 
-    def get_by_email(self, email: str) -> Employee:
-        key = email.strip().lower()
-        with self._lock:
-            for emp in self._employees.values():
-                if emp.email.lower() == key:
-                    return emp.model_copy(deep=True)
-        raise EmployeeNotFoundError(f"Employee with email '{key}' not found")
-
     def list(self, department: str | None = None, skip: int = 0, limit: int = 50) -> list[Employee]:
         with self._lock:
             items = list(self._employees.values())

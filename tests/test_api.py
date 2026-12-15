@@ -48,16 +48,6 @@ def test_get_404(client):
     assert client.get("/employees/5").status_code == 404
 
 
-def test_get_by_email(client, payload):
-    create(client, payload)
-    r = client.get("/employees/by-email/JANE.DOE@example.com")
-    assert r.status_code == 200 and r.json()["id"] == 1
-
-
-def test_get_by_email_404(client):
-    assert client.get("/employees/by-email/nobody@example.com").status_code == 404
-
-
 def test_id_zero_422(client):
     assert client.get("/employees/0").status_code == 422
     assert client.put("/employees/0", json={"position": "x"}).status_code == 422

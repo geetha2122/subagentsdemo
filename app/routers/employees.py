@@ -37,19 +37,6 @@ def list_employees(
 
 
 @router.get(
-    "/by-email/{email}",
-    response_model=Employee,
-    summary="Get an employee by email",
-    responses={**NOT_FOUND, **INVALID},
-)
-def get_employee_by_email(
-    email: Annotated[str, Path(min_length=3, max_length=254, description="Employee email (case-insensitive)")],
-    service: Service,
-):
-    return service.get_by_email(email)
-
-
-@router.get(
     "/{employee_id}",
     response_model=Employee,
     summary="Get an employee",
